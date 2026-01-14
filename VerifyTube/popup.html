@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="header">YT Helper</div>
+    <div class="container">
+        <div id="videoDashboard">
+            <div id="displayTitle" class="video-title">Detecting video...</div>
+            <div class="btn-group">
+                <button id="sumBtn" class="btn btn-sum">Summarize Video</button>
+                <button id="clickBtn" class="btn btn-click">Rate Clickbait</button>
+            </div>
+            
+            <div id="loader" class="spinner"></div>
+
+            <div id="summaryResult" class="result-box"></div>
+            
+            <div id="clickbaitResult" class="result-box">
+                <div id="ratingVal" class="rating-circle">?</div>
+                <div class="rating-label">Clickbait Rating</div>
+                <span class="see-more" id="seeMoreBtn" style="cursor:pointer; color:blue; text-decoration:underline;">See explanation</span>
+                <div id="explanationText"></div>
+            </div>
+        </div>
+        <div id="noVideo" class="error-state" style="display:none;">No YouTube Video Detected</div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

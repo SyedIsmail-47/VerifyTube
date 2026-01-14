@@ -1,0 +1,179 @@
+:root {
+  --primary: #1a73e8;
+  --secondary: #34a853;
+  --bg: #f8f9fa;
+  --card-bg: #ffffff;
+  --text: #202124;
+  --text-muted: #5f6368;
+  --border: #dadce0;
+  --danger: #ea4335;
+  --disabled: #bdc1c6;
+}
+
+body {
+  width: 350px;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.header {
+  background: var(--primary);
+  color: white;
+  padding: 16px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.container {
+  padding: 20px;
+}
+
+/* Video Title Styling */
+.video-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: var(--text);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Button & Loading Logic */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative; /* For spinner positioning if needed */
+}
+
+.btn-sum { background-color: var(--primary); color: white; }
+.btn-click { background-color: var(--secondary); color: white; }
+
+.btn:hover:not(:disabled) {
+  filter: brightness(0.9);
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  background-color: var(--disabled);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Loading Spinner */
+.loader {
+  display: none; /* Controlled by JS */
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  animation: spin 1s ease-in-out infinite;
+  margin: 15px auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Result Boxes */
+.result-box {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: none;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Clickbait Rating UI */
+.rating-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 auto 10px;
+}
+
+.rating-label {
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.see-more {
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 12px;
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+#explanationText {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 12px;
+}
+
+.error-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px 10px;
+}
+
+.btn:disabled {
+    background-color: var(--border) !important;
+    color: var(--text-muted) !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.btn:disabled:hover {
+    filter: none !important;
+}
